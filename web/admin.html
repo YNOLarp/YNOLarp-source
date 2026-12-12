@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Administration | YNOLarp</title><link rel="stylesheet" href="admin.css"><script defer src="admin.js?v=2"></script></head>
+<body><main><header><div><h1>Administration</h1><p id="identity">Checking access…</p></div><a href="ynolarp.html">Back to game</a></header>
+<p id="status" role="status" aria-live="polite"></p>
+<section id="panel" hidden><div class="stats"><div>Accounts<strong id="accounts">—</strong></div><div>Online sessions<strong id="online">—</strong></div><div>Banned<strong id="banned">—</strong></div><div>Muted<strong id="muted">—</strong></div></div>
+<form id="searchform"><label for="search">Username</label><input id="search" maxlength="64" type="search" placeholder="Search accounts"><button>Search</button><button type="button" id="refresh">Refresh</button></form>
+<div class="tablewrap"><table><thead><tr><th>Username</th><th>Status</th><th>Moderation</th><th>Actions</th></tr></thead><tbody id="users"></tbody></table></div>
+<nav><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></nav><p class="note">Actions apply to registered accounts. Affected active sessions are disconnected; players may need to reload. Account bans are not IP bans.</p></section>
+</main></body></html>

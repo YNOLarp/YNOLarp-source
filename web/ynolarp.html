@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YNOLarp — Yume Nikki Online</title>
+<style>
+:root{color-scheme:dark;--ink:#deb6d4;--muted:#a991a4;--line:#70445f;--bg:#0b080d;--panel:#120d14;--accent:#f0c4e5}*{box-sizing:border-box}body{margin:0;background:#060507;color:var(--ink);font:15px/1.45 Arial, Helvetica, sans-serif}button,input{font:inherit;color:inherit;background:#160e19;border:1px solid var(--line);border-radius:0;padding:9px}button{cursor:pointer}button:hover,button:focus-visible{border-color:var(--accent);color:#fff}button:disabled,input:disabled{opacity:.5;cursor:default}input{min-width:0;width:100%}a{color:var(--ink)}.frame{max-width:1380px;margin:18px auto;padding:0 12px}.mast,.play,.chat{border:3px double var(--line);background:var(--bg)}.mast{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;margin-bottom:8px}.wordmark{font-size:clamp(23px,4vw,36px);font-weight:bold;letter-spacing:-2px;line-height:1}.sub{color:var(--muted);font-size:12px;letter-spacing:1px;margin-top:5px}.edition{font-size:11px;color:var(--muted);text-align:right}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,32%);gap:8px}.play,.chat{min-width:0}.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px;border-bottom:1px solid var(--line);font-size:13px}.game{display:block;width:100%;height:clamp(360px,65vh,740px);border:0;background:#000}.chat{display:flex;flex-direction:column;min-height:0}.status{display:flex;gap:7px;align-items:center}.dot{width:9px;height:9px;background:#a45c65;border-radius:50%;display:inline-block}.dot.online{background:#a2c89b}.log{height:clamp(200px,46vh,570px);overflow-y:auto;padding:12px;overflow-wrap:anywhere;flex:1;background:#080609}.line{padding:5px 0;border-bottom:1px solid #21151f;white-space:pre-wrap}.line strong{color:var(--accent)}.line time,.note{font-size:12px;color:var(--muted)}.note{padding:4px 0}.forms{border-top:1px solid var(--line);padding:10px;display:grid;gap:8px}.formrow{display:flex;gap:6px}.formrow input{flex:1}.foot{font-size:11px;color:var(--muted);padding:12px 2px}.hint{min-height:18px;font-size:12px;color:var(--muted)}@media(max-width:750px){.frame{margin:8px auto;padding:0 6px}.mast{padding:10px}.layout{grid-template-columns:1fr}.game{height:clamp(250px,46vh,520px)}.log{height:220px;flex:auto}.edition{display:none}.chat input{font-size:16px}}
+</style>
+<style>
+.mast{position:relative;min-height:54px;padding:8px 12px;justify-content:flex-end;flex-wrap:nowrap;gap:8px}
+.mast .edition{position:absolute;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none}
+.mast .account-tools{margin-left:auto;justify-content:flex-end}
+#larpIdentity[hidden]{display:none}
+.chat-tools{flex-wrap:wrap;gap:8px}
+.chat-actions{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.chat-actions button{padding:6px 9px;font-size:13px}
+.connection-tools{display:flex;align-items:center;gap:8px;white-space:nowrap}#larpReconnect{display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:32px;padding:5px}#larpReconnect svg{pointer-events:none}
+.hint:empty{display:none}
+button,input,select,textarea{font-family:inherit}
+@media(max-width:750px){.mast .edition{display:none}.mast{min-height:48px}.mast .account-tools{justify-content:flex-end}.chat-actions button{min-height:36px}}
+</style>
+<style>
+.community-rules{margin-top:12px;padding:12px 16px;border:1px solid var(--line);background:var(--bg);color:var(--muted);font-size:12px;line-height:1.55}.community-rules h2{margin:0 0 6px;font-size:13px;font-weight:bold;color:var(--ink)}.community-rules ul{margin:0;padding-left:18px}.community-rules li+li{margin-top:2px}
+</style>
+</head>
+<body>
+<main class="frame">
+<header class="mast"><div class="account-tools"><span id="larpIdentity" hidden>Guest</span><button type="button" id="larpAccountButton">Log In</button></div></header>
+<div class="layout">
+<section class="play"><iframe class="game" id="game" src="index.html?v=044" title="Yume Nikki game" allow="autoplay; fullscreen" allowfullscreen></iframe></section>
+<section class="chat" aria-label="Global chat"><div class="bar"><span class="status"><i id="dot" class="dot"></i><span id="status">Connecting</span></span><span class="connection-tools"><button type="button" id="larpReconnect" title="Refresh multiplayer connection" aria-label="Refresh multiplayer connection"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5.5 9a7 7 0 0 1 11.6-3L20 9M4 15l2.9 3A7 7 0 0 0 18.5 15"/></svg></button><span id="count">— online</span></span></div><div class="bar chat-tools"><span>Global chat</span><div class="chat-actions"><button type="button" id="larpSocialButton">Players</button><button type="button" id="larpSaveButton">Save Data</button></div></div><div id="log" class="log" role="log" aria-live="polite"></div><div class="forms"><form id="msgform" class="formrow"><input id="message" placeholder="Message..." maxlength="150" autocomplete="off" required disabled aria-label="Message"><button id="send" disabled>Send</button></form><div class="hint" id="hint" aria-live="polite"></div></div></section>
+</div>
+<section class="community-rules" aria-labelledby="community-rules-title"><h2 id="community-rules-title">Community Rules</h2><ul><li>Please be respectful and polite.</li><li>No 18+ discussion (NSFW, gore, etc.).</li><li>No politics.</li><li>No inflammatory remarks (including slurs).</li><li>No cheating of any kind for any reason.</li><li>Refrain from spamming or monopolizing chat for yourselves or your own groups, particularly in global.</li><li>If there&#39;s trouble, please inform the moderators.</li></ul></section>
+<footer class="foot"><div>Yume Nikki by KIKIYAMA · Engine: <a href="https://easyrpg.org/">EasyRPG</a> / <a href="https://github.com/ynoproject">YNOproject</a> · Independent, unofficial fan project.</div><nav aria-label="Project information" style="display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:8px"><a href="https://github.com/YNOLarp/YNOLarp">Source Code (private beta)</a><a href="credits.html">Credits</a><a href="beta-info.html">Beta rules &amp; privacy</a></nav></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), frame=$('game'), sep='\uffff';
+const names=new Map();let socket=null,nickname='',uuid='',lastSent=0,registered=false;
+const hint=s=>{$('hint').textContent=s;};
+function append(name,message){const el=document.createElement('div');el.className='line';const time=document.createElement('time');time.textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});const who=document.createElement('strong');who.textContent=' '+name+': ';el.append(time,who,document.createTextNode(message));$('log').append(el);while($('log').children.length>200)$('log').firstElementChild.remove();$('log').scrollTop=$('log').scrollHeight;}
+function refresh(){const open=socket&&socket.readyState===1;const connecting=socket&&socket.readyState===0;$('dot').classList.toggle('online',!!open);$('status').textContent=open?'Connected':connecting?'Connecting':'Disconnected';$('larpReconnect').disabled=!!connecting||!!(socket&&socket.readyState===2);$('message').disabled=!open||!registered||!nickname;$('send').disabled=$('message').disabled;$('message').placeholder=registered?'Message...':'Log in to chat';}
+function receive(event){if(typeof event.data!=='string')return;for(const raw of event.data.split('\ufffe')){const p=raw.split(sep);if(p[0]==='pc'&&/^\d+$/.test(p[1]))$('count').textContent=p[1]+' online';if(p[0]==='p'&&p.length>=3&&p[2])names.set(p[1],p[2]);if(p[0]==='gsay'&&p.length>=9)append(p[1]===uuid&&nickname?nickname:names.get(p[1])||p[1].slice(0,8),p[7]);}}
+async function profile(current){try{const r=await fetch('/api/info',{cache:'no-store'});if(!r.ok)return;const p=await r.json();if(socket!==current)return;uuid=p.uuid||'';registered=!!p.registered;nickname=registered?(p.name||''):'';if(nickname&&uuid)names.set(uuid,nickname);refresh();}catch(e){console.warn('Profile unavailable',e);}}
+function connectToGame(){let current;try{current=frame.contentWindow.ynolarpSession;}catch(e){return;}if(current&&current!==socket){if(socket)socket.removeEventListener('message',receive);socket=current;nickname='';registered=false;uuid='';lastSent=0;names.clear();hint('');current.addEventListener('message',receive);current.addEventListener('open',()=>{if(socket===current){refresh();hint('');profile(current);}});current.addEventListener('close',()=>{if(socket===current){refresh();hint('Session closed. Use refresh to reconnect.');}});refresh();if(current.readyState===1)profile(current);else if(current.readyState===3)hint('Session closed. Use refresh to reconnect.');}else refresh();}
+$('msgform').addEventListener('submit',e=>{e.preventDefault();const value=$('message').value.trim();if(!socket||socket.readyState!==1||!registered||!nickname||!value)return;if(/[\uffff\ufffe]/.test(value)||new TextEncoder().encode(value).length>150){hint('Message is too long or contains unsupported characters.');return;}if(Date.now()-lastSent<5100){hint('Wait 5 seconds between messages.');return;}socket.send('gsay'+sep+value);lastSent=Date.now();$('message').value='';hint('');});
+async function count(){try{const r=await fetch('/api/players',{cache:'no-store'});const n=(await r.text()).trim();$('count').textContent=r.ok&&/^\d+$/.test(n)?n+' online':'— online';}catch(e){$('count').textContent='— online';}}
+$('larpReconnect').addEventListener('click',()=>{try{const reconnect=frame.contentWindow.ynolarpReconnect;if(typeof reconnect!=='function'){hint('Game is still loading. Try again shortly.');return;}const current=reconnect();connectToGame();if(current.readyState===0)hint('Reconnecting…');else if(current.readyState===1){hint('');profile(current);}count();}catch(e){hint(e.message||'Reconnect failed. Try again.');}});
+frame.addEventListener('load',connectToGame);setInterval(connectToGame,500);setInterval(count,5000);count();
+</script>
+<style>
+.account-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.account-tools span{font-size:12px;color:var(--muted)}
+.larp-dialog{width:min(580px,calc(100% - 24px));max-height:85vh;overflow:auto;background:#0b080d;color:var(--ink);border:4px double var(--line);padding:18px;font:inherit}.larp-dialog::backdrop{background:#000b}.larp-dialog h2{margin:0 0 15px;font-size:23px}.larp-dialog label{display:grid;gap:5px;margin:9px 0}.larp-dialog select{font:inherit;background:#160e19;color:inherit;border:1px solid var(--line);padding:8px}.larp-dialog .buttons{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.larp-dialog p{font-size:13px;color:var(--muted)}.larp-dialog .result{min-height:20px;font-size:13px;overflow-wrap:anywhere}.larp-dialog hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+</style>
+<dialog id="larpAccount" class="larp-dialog">
+ <h2>Account</h2>
+ <form id="larpAuthForm">
+  <label>Username<input id="larpUser" autocomplete="username" required minlength="3" maxlength="16" pattern="[A-Za-z0-9]{3,16}"></label>
+  <label>Password<input id="larpPass" type="password" autocomplete="current-password" required minlength="8" maxlength="72"></label>
+  <div class="buttons"><button type="submit" id="larpLogin">Log In</button><button type="button" id="larpRegister">Register</button><button type="button" data-larp-close="larpAccount">Cancel</button></div>
+ </form>
+ <p>Save your game before signing in. Guest saves can be exported and imported after signing in. The game will reload.</p><div class="result" id="larpAuthResult" role="status"></div>
+</dialog>
+<style>
+#larpSaves{width:min(440px,calc(100% - 24px));padding:20px}
+#larpSaves .save-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:12px}
+#larpSaves h2{margin:0;font-size:21px}
+#larpSaves .save-close{border:0;background:transparent;padding:4px 8px;font-size:24px;line-height:1}
+#larpSaves .save-card{border:1px solid var(--line);padding:16px}
+#larpSaves .save-info{display:flex;align-items:center;gap:13px}
+#larpSaves .save-icon{width:28px;height:28px;flex-shrink:0}
+#larpSaves .save-label{font-size:16px;font-weight:600}
+#larpSaves #larpSyncStatus{margin-top:3px;color:var(--muted);font-size:13px}
+#larpSaves .save-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}
+#larpSaves .save-actions button{display:flex;align-items:center;justify-content:center;gap:8px}
+#larpSaves .save-actions svg{width:16px;height:16px}
+#larpSaves .save-recovery{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#larpSaves .save-recovery[hidden],#larpSaves button[hidden],#larpSaves input[hidden],#larpSaves p[hidden]{display:none}
+#larpSaves .result:empty{display:none}
+#larpSaves .result:not(:empty){margin-top:10px}
+</style>
+<dialog id="larpSaves" class="larp-dialog" aria-labelledby="larpSaveTitle">
+ <div class="save-heading"><h2 id="larpSaveTitle">Manage Save Data</h2><button class="save-close" type="button" data-larp-close="larpSaves" aria-label="Close">×</button></div>
+ <div class="save-card">
+  <div class="save-info"><svg class="save-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 3h13l4 4v14H3V3h1Z M7 3v7h10V3 M7 21v-7h10v7 M14 4v4"/></svg><div><div class="save-label">File 1</div><div id="larpSyncStatus" role="status" aria-live="polite">Loading…</div></div></div>
+  <input id="larpFile" type="file" accept=".lsd" hidden>
+  <div class="save-actions"><button type="button" id="larpImport" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6"/></svg>Import</button><button type="button" id="larpExport" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Export</button></div>
+  <p id="larpSaveWarning" role="status" hidden></p>
+  <div id="larpSaveRecovery" class="save-recovery" hidden><button type="button" id="larpRetry" hidden>Retry</button><button type="button" id="larpReplace" hidden>Replace account save</button></div>
+  <div class="result" id="larpSaveResult" role="status"></div>
+ </div>
+</dialog>
+<script src="ynolarp-accounts.js?v=043"></script>
+
+<style>
+.social-list{display:grid;gap:4px;max-height:52vh;overflow:auto}.social-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:8px 0}.social-row .who{flex:1;min-width:80px;overflow-wrap:anywhere}.social-row small{color:var(--muted);font-size:11px}.social-row button{font-size:12px;padding:5px 8px}.social-tabs{display:flex;gap:6px;margin-bottom:12px}.social-tabs button[aria-selected=true]{border-color:var(--accent);color:var(--accent)}.social-dot{display:inline-block;width:7px;height:7px;background:#a45c65;border-radius:50%;margin-right:7px}.social-dot.on{background:#a2c89b}.social-form{display:flex;gap:6px;margin-top:12px}.social-form[hidden]{display:none}.social-form input{flex:1;min-width:0}.social-status{font-size:12px;color:var(--muted);min-height:18px;margin:8px 0}@media(max-width:750px){.mast{flex-wrap:wrap}.account-tools{justify-content:flex-start}.social-form input{font-size:16px}}
+</style>
+<dialog id="larpSocial" class="larp-dialog">
+ <h2>Community</h2>
+ <div class="social-tabs"><button type="button" id="larpOnlineTab" aria-selected="true">Players</button><button type="button" id="larpFriendsTab" aria-selected="false">Friends</button></div>
+ <div id="larpSocialList" class="social-list"></div>
+ <form id="larpFriendForm" class="social-form" hidden><input id="larpFriendUser" aria-label="Username" placeholder="Username" pattern="[A-Za-z0-9]{3,16}" maxlength="16" required><button type="submit">Add friend</button></form>
+ <p id="larpSocialStatus" class="social-status" role="status"></p>
+ <button type="button" id="larpSocialClose">Close</button>
+</dialog>
+<script src="ynolarp-social.js?v=3"></script>
+
+</body>
+</html>

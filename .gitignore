@@ -1,0 +1,27 @@
+# Private runtime configuration and credentials
+.env
+.env.*
+*.pem
+*.key
+key.bin
+ynoserver/config.yml
+ynoserver/config.yaml
+# Runtime data and generated files
+*.log
+*.sql
+*.sql.gz
+*.lsd
+*.sqlite
+*.sqlite3
+.DS_Store
+node_modules/
+web/data/
+game-data/
+ynoserver/saves/**
+!ynoserver/saves/.gitkeep
+ynoserver/logs/
+ynoserver/sockets/
+ynoserver/ynolarp-server
+ynoengine/build/
+web/ynoengine.*.wasm
+web/ynoengine.*.js
